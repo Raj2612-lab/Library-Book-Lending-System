@@ -1,0 +1,4 @@
+The test suite is included in tests/test_library.py.
+This build environment did not have Flask installed, so the application test suite could not be executed here.
+Install requirements with: pip install -r requirements.txt
+Then run: python -m unittest discover -s tests -v

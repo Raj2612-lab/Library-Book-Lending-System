@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}<h2 class="mb-3">Members</h2><div class="row g-3"><div class="col-lg-4"><div class="card p-3"><h5>Register member</h5><form method="post">
+<label class="form-label">Member ID</label><input class="form-control mb-2" name="member_id" placeholder="LIB-2026-001" required>
+<label class="form-label">Full name</label><input class="form-control mb-2" name="name" required>
+<label class="form-label">Email</label><input class="form-control mb-3" type="email" name="email" required><button class="btn btn-primary">Register</button></form></div></div>
+<div class="col-lg-8"><div class="card p-3"><form class="d-flex mb-3"><input class="form-control me-2" name="q" value="{{q}}" placeholder="Search member"><button class="btn btn-outline-primary">Search</button></form>
+<table class="table"><thead><tr><th>Member ID</th><th>Name</th><th>Email</th><th>Joined</th></tr></thead><tbody>{% for m in members %}<tr><td>{{m.member_id}}</td><td>{{m.name}}</td><td>{{m.email}}</td><td>{{m.joined_on}}</td></tr>{% endfor %}</tbody></table></div></div></div>{% endblock %}

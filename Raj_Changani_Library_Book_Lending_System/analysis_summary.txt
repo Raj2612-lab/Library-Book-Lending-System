@@ -1,0 +1,4 @@
+Dataset records: 200
+Mean returned-loan duration: 15.02 days
+Loans by genre: {'Fiction': 35, 'History': 35, 'Technology': 35, 'Science': 35, 'Biography': 30, 'Literature': 30}
+Top borrowers: {'LIB-2026-001': 7, 'LIB-2026-002': 7, 'LIB-2026-003': 7, 'LIB-2026-004': 7, 'LIB-2026-005': 7}

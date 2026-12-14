@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}<h2 class="mb-3">Book loans</h2><div class="card p-3 mb-3"><h5>Issue a book</h5><form method="post" class="row g-2">
+<div class="col-md-3"><label class="form-label">Member</label><select class="form-select" name="member_id" required>{% for m in members %}<option value="{{m.member_id}}">{{m.member_id}} — {{m.name}}</option>{% endfor %}</select></div>
+<div class="col-md-3"><label class="form-label">Book (ISBN)</label><select class="form-select" name="isbn" required>{% for b in books %}<option value="{{b.isbn}}">{{b.title}} — {{b.isbn}}</option>{% endfor %}</select></div>
+<div class="col-md-2"><label class="form-label">Issue date</label><input class="form-control" type="date" name="issue_date" required></div>
+<div class="col-md-2"><label class="form-label">Due date</label><input class="form-control" type="date" name="due_date" required></div>
+<div class="col-md-2 d-flex align-items-end"><button class="btn btn-primary w-100">Issue</button></div></form><small class="muted">A member can hold up to three active books.</small></div>
+<div class="card p-3"><form class="d-flex mb-3"><input class="form-control me-2" name="q" value="{{q}}" placeholder="Search title, ISBN or member"><button class="btn btn-outline-primary">Search</button></form>
+<div class="table-responsive"><table class="table"><thead><tr><th>ID</th><th>Book</th><th>Member</th><th>Issue</th><th>Due</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+{% for l in loans %}<tr><td>{{l.loan_id}}</td><td>{{l.title}}</td><td>{{l.member_id}}</td><td>{{l.issue_date}}</td><td>{{l.due_date}}</td><td>{{l.status}}</td><td class="d-flex gap-1">
+<a class="btn btn-sm btn-outline-secondary" href="/loans/{{l.loan_id}}/edit">Edit</a>
+{% if l.status != 'Returned' %}<form method="post" action="/loans/{{l.loan_id}}/return"><button class="btn btn-sm btn-success">Return</button></form>{% endif %}
+<form method="post" action="/loans/{{l.loan_id}}/delete" onsubmit="return confirm('Delete this loan record?')"><button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>{% endfor %}
+</tbody></table></div></div>{% endblock %}
